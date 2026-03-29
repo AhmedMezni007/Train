@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#09090b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Ahmed Fitness</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#09090b;color:#fafafa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:480px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+:root{--bg:#09090b;--card:#141418;--c2:#1c1c22;--r:#ef4444;--g:#22c55e;--y:#eab308;--b:#3b82f6;--p:#a855f7;--cy:#06b6d4;--o:#f97316;--t:#fafafa;--t2:#a1a1aa;--t3:#52525b;--bd:#27272a}
+.app{padding:16px 16px 110px}
+.bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:8px 0 22px;z-index:100}
+.nb{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;color:var(--t3);font-size:10px;font-weight:700}
+.nb.a{color:var(--r)}
+.nb .i{font-size:18px}
+.c{background:var(--card);border-radius:12px;padding:14px;margin-bottom:10px}
+.ca{border-left:3px solid var(--r)}.cg{border-left:3px solid var(--g)}.cy2{border-left:3px solid var(--y)}.cp{border-left:3px solid var(--p)}.cb{border-left:3px solid var(--b)}.co{border-left:3px solid var(--o)}
+.pr{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
+.p{padding:8px 14px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--t2);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.p.a{border:2px solid var(--r);background:rgba(239,68,68,.13);color:var(--r)}
+.pg.a{border-color:var(--g);background:rgba(34,197,94,.13);color:var(--g)}
+.dh{width:100%;padding:14px;background:0;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.eb{width:100%;padding:10px 0;background:0;border:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);text-align:left}
+.sr{display:flex;gap:8px;margin-bottom:14px}
+.sb{background:var(--card);border-radius:12px;padding:14px 12px;flex:1;min-width:0}
+.inp{padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--c2);color:var(--t);font-size:14px;width:100%}
+.btn{width:100%;padding:12px;border-radius:8px;border:none;background:var(--r);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.btn:active{opacity:.8}
+.we{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.del{background:none;border:none;color:var(--t3);font-size:16px;cursor:pointer;padding:4px 8px}
+.wb{background:var(--c2);border-radius:6px;padding:3px 6px;text-align:center}
+.wv{font-size:12px;font-weight:800;color:var(--o)}
+.wl{font-size:8px;color:var(--t3)}
+.pb{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:8px;padding:10px 12px;margin-top:8px}
+.pt{font-size:11px;color:var(--g);line-height:1.5}
+.vb{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);border-radius:8px;color:var(--r);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+.vid-wrap{margin-top:10px;border-radius:10px;overflow:hidden;background:#000;position:relative}
+.vid-wrap iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.vid-close{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.7);color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-size:16px;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
+.warmup-tip{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.2);border-radius:8px;padding:10px 12px;margin-top:8px}
+.warmup-text{font-size:11px;color:var(--y);line-height:1.5}
+.set-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.set-pill{background:var(--c2);border:1px solid var(--bd);border-radius:6px;padding:4px 8px;text-align:center;min-width:48px}
+.set-n{font-size:9px;color:var(--t3)}
+.set-v{font-size:12px;font-weight:800;color:var(--o)}
+.price-tag{display:inline-flex;align-items:center;gap:4px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;color:var(--g)}
+.store-tag{font-size:9px;padding:1px 5px;border-radius:4px;font-weight:600}
+.merc{background:#2d8c3c22;color:#2d8c3c}.lidl{background:#0050aa22;color:#5b9bd5}.dia{background:#e3001222;color:#e85d68}.carr{background:#00529b22;color:#5b9bd5}
+.notif-bar{background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.notif-btn{padding:8px 16px;border-radius:8px;border:none;background:var(--b);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="bn">
+<button class="nb a" data-tab="home" onclick="go('home')"><span class="i">◉</span>Home</button>
+<button class="nb" data-tab="train" onclick="go('train')"><span class="i">◆</span>Train</button>
+<button class="nb" data-tab="eat" onclick="go('eat')"><span class="i">▣</span>Eat</button>
+<button class="nb" data-tab="track" onclick="go('track')"><span class="i">◈</span>Track</button>
+</div>
+<script>
+var S=108.7;
+var tab='home',ph=parseInt(localStorage.getItem('ap')||'0'),oD=null,oE=null,mt='training';
+var W=JSON.parse(localStorage.getItem('aw')||'[{"date":"2026-03-29","kg":108.7}]');
+var notifOn=localStorage.getItem('notif')==='1';
+
+function go(t){tab=t;oD=null;oE=null;document.querySelectorAll('.nb').forEach(function(b){b.classList.toggle('a',b.dataset.tab===t)});rr();}
+function sp(p){ph=p;oD=null;oE=null;localStorage.setItem('ap',p);rr();}
+function td(d){oD=oD===d?null:d;oE=null;rr();}
+function te(k){oE=oE===k?null:k;rr();}
+function sm(t){mt=t;rr();}
+function aw(){var d=document.getElementById('wd'),k=document.getElementById('wk'),kg=parseFloat(k.value);if(!kg||kg<50||kg>200)return;W.push({date:d.value,kg:kg});W.sort(function(a,b){return a.date.localeCompare(b.date)});localStorage.setItem('aw',JSON.stringify(W));k.value='';rr();}
+function rw(i){W.splice(i,1);localStorage.setItem('aw',JSON.stringify(W));rr();}
+
+// Video - open YouTube search (works in Hermit + all browsers)
+function openVid(query){
+  window.open('https://www.youtube.com/results?search_query='+query, '_blank');
+}
+
+// Notifications
+function setupNotif(){
+  if(!('Notification' in window)){alert('Notifications not supported');return;}
+  Notification.requestPermission().then(function(p){
+    if(p==='granted'){
+      notifOn=true;localStorage.setItem('notif','1');
+      scheduleReminders();rr();
+    }
+  });
+}
+function scheduleReminders(){
+  if(!notifOn)return;
+  var now=new Date();
+  var times=[{h:6,m:45,msg:'☕ Wake up! Coffee + creatine + water. Training in 45 min.'},{h:7,m:15,msg:'🏋️ Time to hit Sportrade! Fasted training. Let\'s go!'},{h:11,m:45,msg:'🍽️ 15 min to break fast! Prep your meal.'},{h:15,m:45,msg:'🥗 Main meal time in 15 min.'},{h:19,m:0,msg:'🐟 Dinner time — fish/chicken + vegetables.'},{h:21,m:30,msg:'💊 Take magnesium 400mg. Wind down for sleep.'},{h:19,m:50,msg:'⏰ Fasting starts in 10 min! Last chance to eat.'}];
+  times.forEach(function(t){
+    var target=new Date();target.setHours(t.h,t.m,0,0);
+    var diff=target-now;
+    if(diff>0&&diff<86400000){
+      setTimeout(function(){
+        if(Notification.permission==='granted')new Notification('Ahmed Fitness',{body:t.msg,icon:'💪'});
+      },diff);
+    }
+  });
+}
+if(notifOn)scheduleReminders();
+
+// ─── EXERCISES WITH PER-SET WEIGHTS ───
+// Format: sets array = [{r:"reps",kg:"weight"},...] for compound, or just kg string for machines
+var PH=[
+// ═══ PHASE 1 ═══
+{name:"Phase 1",weeks:"Weeks 1-2",title:"Adaptation",desc:"4 days/week. Learn form, activate muscles. Adjust starting weights on day 1.",schedule:"Mon·Tue·Thu·Fri — 7-9h",progression:"+5 kg machines when all sets clean. +2 kg DBs. Check every session.",days:[
+{name:"DAY A — UPPER PUSH",focus:"Chest·Shoulders·Triceps",ex:[
+{name:"Skill Run Warm-up",s:"1×8 min",kg:"-",kgd:[],note:"Incline 4%, 5.5 km/h.",machine:"Technogym Skill Run",muscle:"Warm-up",prog:""},
+{name:"Technogym Chest Press",s:"4 sets",kg:"30-40kg",kgd:[{r:"12",kg:"30"},{r:"10",kg:"35"},{r:"10",kg:"35"},{r:"8",kg:"40"}],note:"Selection line. Seat: nipple line with handles. Squeeze chest top.",machine:"Technogym Selection Chest Press",muscle:"Chest",prog:"+5kg when clean → target 50kg"},
+{name:"Incline Dumbbell Press",s:"3 sets",kg:"14kg each",kgd:[{r:"12",kg:"14"},{r:"10",kg:"14"},{r:"10",kg:"16"}],note:"30° bench. DBs touch at top. 3s negative.",machine:"Technogym Adjustable Bench + Dumbbells",muscle:"Upper chest",prog:"+2kg each → 18kg"},
+{name:"Technogym Shoulder Press",s:"4 sets",kg:"25-30kg",kgd:[{r:"12",kg:"25"},{r:"10",kg:"25"},{r:"10",kg:"30"},{r:"8",kg:"30"}],note:"Selection line. Don't lock elbows.",machine:"Technogym Selection Shoulder Press",muscle:"Shoulders",prog:"+5kg → target 35kg"},
+{name:"Cable Lateral Raises",s:"3 sets",kg:"5kg",kgd:[{r:"15",kg:"5"},{r:"15",kg:"5"},{r:"15",kg:"5"}],note:"Low cable cross-body. Light, feel burn.",machine:"Technogym Dual Adjustable Pulley",muscle:"Side delts",prog:"+2.5kg → 10kg"},
+{name:"Tricep Rope Pushdowns",s:"3 sets",kg:"15-20kg",kgd:[{r:"15",kg:"15"},{r:"15",kg:"17.5"},{r:"12",kg:"20"}],note:"Spread rope bottom. Elbows pinned.",machine:"Technogym Cable Station",muscle:"Triceps",prog:"+5kg → 25kg"},
+{name:"Overhead Tricep Extension",s:"3 sets",kg:"12.5kg",kgd:[{r:"12",kg:"12.5"},{r:"12",kg:"12.5"},{r:"10",kg:"15"}],note:"Rope, face away. Full stretch bottom.",machine:"Technogym Cable Station",muscle:"Triceps",prog:"+2.5kg → 17.5kg"},
+{name:"Incline Walk",s:"1×15 min",kg:"-",kgd:[],note:"10% incline, 5.5 km/h. Don't hold rails.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:"Build to 20 min"},
+]},
+{name:"DAY B — LOWER BODY",focus:"Quads·Hams·Glutes·Calves",ex:[
+{name:"Skill Bike Warm-up",s:"1×8 min",kg:"-",kgd:[],note:"70-80 RPM.",machine:"Technogym Skill Bike",muscle:"Warm-up",prog:""},
+{name:"Technogym Leg Press",s:"4 sets",kg:"80-110kg",kgd:[{r:"12",kg:"80"},{r:"10",kg:"90"},{r:"10",kg:"100"},{r:"8",kg:"110"}],note:"Feet shoulder-width mid-platform. 90° knees. Don't lock.",machine:"Technogym Selection Leg Press",muscle:"Quads·Glutes",prog:"+10kg/week → 140kg"},
+{name:"Goblet Squat",s:"3 sets",kg:"16-20kg",kgd:[{r:"12",kg:"16"},{r:"12",kg:"18"},{r:"10",kg:"20"}],note:"DB at chest. Below parallel.",machine:"Technogym Dumbbell",muscle:"Full legs",prog:"+2kg → 24kg"},
+{name:"Technogym Leg Curl (Lying)",s:"4 sets",kg:"25-35kg",kgd:[{r:"12",kg:"25"},{r:"12",kg:"30"},{r:"10",kg:"30"},{r:"10",kg:"35"}],note:"Squeeze hamstrings HARD at top. 3s negative.",machine:"Technogym Selection Leg Curl",muscle:"Hamstrings",prog:"+5kg → 45kg"},
+{name:"Technogym Leg Extension",s:"3 sets",kg:"25-35kg",kgd:[{r:"12",kg:"25"},{r:"12",kg:"30"},{r:"10",kg:"35"}],note:"Full extension, squeeze quads.",machine:"Technogym Selection Leg Extension",muscle:"Quads",prog:"+5kg → 45kg"},
+{name:"Walking Lunges",s:"3 sets",kg:"10kg each",kgd:[{r:"12/leg",kg:"10"},{r:"12/leg",kg:"10"},{r:"10/leg",kg:"12"}],note:"Long stride. Back knee near ground.",machine:"Technogym Dumbbells",muscle:"Quads·Glutes",prog:"+2kg each → 16kg"},
+{name:"Standing Calf Raises",s:"5 sets",kg:"60-80kg",kgd:[{r:"20",kg:"60"},{r:"20",kg:"60"},{r:"20",kg:"70"},{r:"20",kg:"70"},{r:"20",kg:"80"}],note:"Full stretch bottom, squeeze top. VEIN PREVENTION.",machine:"Technogym Smith Machine / Calf Raise",muscle:"Calves",prog:"+10kg/week → 100kg"},
+{name:"Incline Walk",s:"1×12 min",kg:"-",kgd:[],note:"10% incline, 5 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:"Build to 15 min"},
+]},
+{name:"DAY C — UPPER PULL",focus:"Back·Biceps·Rear Delts",ex:[
+{name:"Rowing Warm-up",s:"1×5 min",kg:"-",kgd:[],note:"Easy pace.",machine:"Technogym Skillrow",muscle:"Warm-up",prog:""},
+{name:"Technogym Lat Pulldown",s:"4 sets",kg:"35-50kg",kgd:[{r:"12",kg:"35"},{r:"10",kg:"40"},{r:"10",kg:"45"},{r:"8",kg:"50"}],note:"Wide grip to upper chest. Lean back slightly. Squeeze lats.",machine:"Technogym Selection Lat Machine",muscle:"Lats",prog:"+5kg/week → 60kg"},
+{name:"Technogym Seated Low Row",s:"4 sets",kg:"30-40kg",kgd:[{r:"12",kg:"30"},{r:"10",kg:"35"},{r:"10",kg:"35"},{r:"10",kg:"40"}],note:"Close grip. Pull lower chest. Squeeze 2s.",machine:"Technogym Selection Low Row",muscle:"Mid back",prog:"+5kg → 50kg"},
+{name:"Single-Arm Dumbbell Row",s:"3 sets",kg:"16-20kg",kgd:[{r:"10/arm",kg:"16"},{r:"10/arm",kg:"18"},{r:"8/arm",kg:"20"}],note:"Knee on bench. Pull to hip.",machine:"Technogym Flat Bench + Dumbbell",muscle:"Lats·Rhomboids",prog:"+2kg → 24kg"},
+{name:"Cable Face Pulls",s:"4 sets",kg:"10-12.5kg",kgd:[{r:"15",kg:"10"},{r:"15",kg:"10"},{r:"15",kg:"12.5"},{r:"15",kg:"12.5"}],note:"Rope head height. Pull to ears, external rotate. POSTURE.",machine:"Technogym Dual Adjustable Pulley",muscle:"Rear delts·Rotator cuff",prog:"+2.5kg → 17.5kg"},
+{name:"EZ Bar Bicep Curls",s:"3 sets",kg:"15-22.5kg",kgd:[{r:"12",kg:"15"},{r:"10",kg:"20"},{r:"8",kg:"22.5"}],note:"No swinging. Full extension.",machine:"EZ Curl Bar",muscle:"Biceps",prog:"+2.5kg → 27.5kg"},
+{name:"Hammer Curls",s:"3 sets",kg:"10-12kg",kgd:[{r:"12",kg:"10"},{r:"10",kg:"10"},{r:"10",kg:"12"}],note:"Neutral grip.",machine:"Technogym Dumbbells",muscle:"Biceps·Forearms",prog:"+2kg → 16kg"},
+{name:"Incline Walk",s:"1×15 min",kg:"-",kgd:[],note:"10%, 5.5 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:""},
+]},
+{name:"DAY D — LEGS + CORE",focus:"Hams·Glutes·Core",ex:[
+{name:"Skill Bike Warm-up",s:"1×8 min",kg:"-",kgd:[],note:"Moderate.",machine:"Technogym Skill Bike",muscle:"Warm-up",prog:""},
+{name:"Barbell Romanian Deadlift",s:"4 sets",kg:"30-50kg",kgd:[{r:"12",kg:"30"},{r:"10",kg:"40"},{r:"10",kg:"45"},{r:"8",kg:"50"}],note:"Hip hinge. Bar close to legs. FORM OVER WEIGHT.",machine:"Barbell (Olympic Bar 20kg + plates)",muscle:"Hams·Glutes·Lower back",prog:"+5kg/week → 70kg"},
+{name:"Technogym Hip Abductor",s:"3 sets",kg:"35-45kg",kgd:[{r:"15",kg:"35"},{r:"15",kg:"40"},{r:"15",kg:"45"}],note:"Squeeze out. Hip stability.",machine:"Technogym Selection Abductor",muscle:"Outer hips",prog:"+5kg → 55kg"},
+{name:"Bulgarian Split Squat",s:"3 sets",kg:"8-10kg each",kgd:[{r:"10/leg",kg:"8"},{r:"10/leg",kg:"10"},{r:"8/leg",kg:"10"}],note:"Rear foot on bench. Deep stretch.",machine:"Technogym Flat Bench + Dumbbells",muscle:"Quads·Glutes",prog:"+2kg → 14kg"},
+{name:"Technogym Leg Curl",s:"3 sets",kg:"20-30kg",kgd:[{r:"12",kg:"20"},{r:"12",kg:"25"},{r:"10",kg:"30"}],note:"Slow, controlled.",machine:"Technogym Selection Leg Curl",muscle:"Hamstrings",prog:"+5kg → 40kg"},
+{name:"Standing Calf Raises",s:"5 sets",kg:"60-80kg",kgd:[{r:"20",kg:"60"},{r:"20",kg:"60"},{r:"20",kg:"70"},{r:"20",kg:"70"},{r:"20",kg:"80"}],note:"EVERY leg day. Vein health.",machine:"Technogym Smith Machine",muscle:"Calves",prog:"+10kg/week"},
+{name:"Cable Woodchops",s:"3 sets",kg:"7.5-12.5kg",kgd:[{r:"12/s",kg:"7.5"},{r:"12/s",kg:"10"},{r:"12/s",kg:"12.5"}],note:"High to low rotation.",machine:"Technogym Cable Station",muscle:"Obliques",prog:"+2.5kg → 17.5kg"},
+{name:"Dead Bugs",s:"3×12/side",kg:"BW",kgd:[],note:"Lower back pressed down.",machine:"Exercise Mat",muscle:"Deep core",prog:"Add ankle weights"},
+{name:"Plank",s:"3×45-60s",kg:"BW",kgd:[],note:"Squeeze glutes.",machine:"Exercise Mat",muscle:"Core",prog:"Build to 60s then +10kg plate"},
+{name:"Incline Walk",s:"1×15 min",kg:"-",kgd:[],note:"10%, 5.5 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:""},
+]},
+]},
+// ═══ PHASE 2 ═══
+{name:"Phase 2",weeks:"Weeks 3-8",title:"Build + Burn",desc:"5 days/week. Push/Pull/Legs/Upper/Lower. Progressive overload weekly.",schedule:"Mon·Tue·Thu·Fri·Sat — 7-9h",progression:"+2.5kg barbells weekly. +5kg machines every 1-2 weeks. +2kg DBs every 2 weeks. If you fail, keep same weight next session.",days:[
+{name:"DAY 1 — PUSH (Heavy)",focus:"Chest·Shoulders·Triceps",ex:[
+{name:"Skill Run Warm-up",s:"1×5 min",kg:"-",kgd:[],note:"5% incline, 6 km/h.",machine:"Technogym Skill Run",muscle:"Warm-up",prog:""},
+{name:"Barbell Bench Press",s:"5 sets",kg:"50-65kg",kgd:[{r:"8",kg:"50"},{r:"6",kg:"55"},{r:"6",kg:"60"},{r:"4",kg:"65"},{r:"4",kg:"65"}],note:"THE compound lift. Spotter on heavy. Touch chest.",machine:"Flat Bench + Olympic Barbell",muscle:"Chest·Triceps",prog:"+2.5kg/week → 75kg×6 by wk8"},
+{name:"Incline DB Press",s:"4 sets",kg:"16-22kg",kgd:[{r:"10",kg:"16"},{r:"10",kg:"18"},{r:"8",kg:"20"},{r:"8",kg:"22"}],note:"30° angle. 3s negative.",machine:"Technogym Adjustable Bench + Dumbbells",muscle:"Upper chest",prog:"+2kg/2wk → 26kg"},
+{name:"Technogym Pectoral Fly",s:"3 sets",kg:"35-45kg",kgd:[{r:"12",kg:"35"},{r:"10",kg:"40"},{r:"10",kg:"45"}],note:"Squeeze HARD at center.",machine:"Technogym Selection Pectoral Machine",muscle:"Inner chest",prog:"+5kg/2wk → 55kg"},
+{name:"Standing Barbell OHP",s:"4 sets",kg:"30-42.5kg",kgd:[{r:"10",kg:"30"},{r:"8",kg:"35"},{r:"8",kg:"40"},{r:"6",kg:"42.5"}],note:"Strict. No leg drive.",machine:"Olympic Barbell (standing)",muscle:"Shoulders",prog:"+2.5kg/wk → 55kg×8"},
+{name:"Cable Lateral Raise",s:"4 sets",kg:"7.5kg",kgd:[{r:"15",kg:"7.5"},{r:"15",kg:"7.5"},{r:"12",kg:"10"},{r:"12",kg:"10"}],note:"Cross-body low cable.",machine:"Technogym Dual Adjustable Pulley",muscle:"Side delts",prog:"+2.5kg → 15kg"},
+{name:"Weighted Dips",s:"3 sets",kg:"Assist→BW",kgd:[{r:"10",kg:"-25 assist"},{r:"8",kg:"-20 assist"},{r:"8",kg:"-15 assist"}],note:"Forward lean for chest. Reduce assist 5kg/week.",machine:"Technogym Dip/Chin Assist or Dip Station",muscle:"Chest·Triceps",prog:"Build to unassisted then +5kg belt"},
+{name:"Tricep Pushdowns",s:"3 sets",kg:"17.5-25kg",kgd:[{r:"15",kg:"17.5"},{r:"12",kg:"20"},{r:"12",kg:"25"}],note:"Squeeze hard.",machine:"Technogym Cable Station",muscle:"Triceps",prog:"+5kg → 35kg"},
+{name:"Incline Walk",s:"1×18 min",kg:"-",kgd:[],note:"12% incline, 5.5 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:"Build to 22 min"},
+]},
+{name:"DAY 2 — PULL (Heavy)",focus:"Back·Biceps",ex:[
+{name:"Rowing Warm-up",s:"1×5 min",kg:"-",kgd:[],note:"Easy.",machine:"Technogym Skillrow",muscle:"Warm-up",prog:""},
+{name:"Barbell Deadlift",s:"5 sets",kg:"60-85kg",kgd:[{r:"6",kg:"60"},{r:"5",kg:"70"},{r:"5",kg:"75"},{r:"3",kg:"80"},{r:"3",kg:"85"}],note:"THE king. Bar against shins. Belt on heavy.",machine:"Olympic Barbell + Deadlift Platform",muscle:"Full posterior",prog:"+5kg/wk → 105kg×5 by wk8"},
+{name:"Lat Pulldown",s:"4 sets",kg:"45-60kg",kgd:[{r:"10",kg:"45"},{r:"8",kg:"50"},{r:"8",kg:"55"},{r:"6",kg:"60"}],note:"Wide grip to upper chest.",machine:"Technogym Selection Lat Machine",muscle:"Lats",prog:"+5kg/wk → 70kg"},
+{name:"Barbell Row",s:"4 sets",kg:"40-55kg",kgd:[{r:"10",kg:"40"},{r:"8",kg:"45"},{r:"8",kg:"50"},{r:"6",kg:"55"}],note:"Explosive to lower chest.",machine:"Olympic Barbell",muscle:"Upper back",prog:"+2.5kg/wk → 65kg"},
+{name:"Technogym Low Row",s:"3 sets",kg:"40-50kg",kgd:[{r:"12",kg:"40"},{r:"10",kg:"45"},{r:"10",kg:"50"}],note:"Squeeze 2s peak.",machine:"Technogym Selection Low Row",muscle:"Mid back",prog:"+5kg/2wk → 65kg"},
+{name:"Cable Face Pulls",s:"4 sets",kg:"12.5-17.5kg",kgd:[{r:"15",kg:"12.5"},{r:"15",kg:"15"},{r:"15",kg:"15"},{r:"15",kg:"17.5"}],note:"External rotation.",machine:"Technogym Dual Adjustable Pulley",muscle:"Rear delts",prog:"+2.5kg → 22.5kg"},
+{name:"Barbell Curl",s:"3 sets",kg:"20-27.5kg",kgd:[{r:"10",kg:"20"},{r:"8",kg:"25"},{r:"8",kg:"27.5"}],note:"EZ bar. Strict.",machine:"EZ Curl Bar",muscle:"Biceps",prog:"+2.5kg/2wk → 32.5kg"},
+{name:"Incline DB Curl",s:"3 sets",kg:"10-14kg",kgd:[{r:"10",kg:"10"},{r:"10",kg:"12"},{r:"8",kg:"14"}],note:"45° bench. 3s negative.",machine:"Technogym Adjustable Bench + Dumbbells",muscle:"Biceps long head",prog:"+2kg → 16kg"},
+{name:"Incline Walk",s:"1×18 min",kg:"-",kgd:[],note:"12%, 5.5 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:""},
+]},
+{name:"DAY 3 — LEGS (Heavy)",focus:"Full Legs — STRENGTH",ex:[
+{name:"Skill Bike Warm-up",s:"1×8 min",kg:"-",kgd:[],note:"Easy.",machine:"Technogym Skill Bike",muscle:"Warm-up",prog:""},
+{name:"Barbell Back Squat",s:"5 sets",kg:"50-70kg",kgd:[{r:"8",kg:"50"},{r:"6",kg:"60"},{r:"6",kg:"65"},{r:"5",kg:"70"},{r:"5",kg:"70"}],note:"Below parallel. Knees out. FORM IS EVERYTHING.",machine:"Squat Rack + Olympic Barbell",muscle:"Quads·Glutes·Core",prog:"+5kg/wk → 90kg×6 by wk8"},
+{name:"Romanian Deadlift",s:"4 sets",kg:"50-65kg",kgd:[{r:"10",kg:"50"},{r:"10",kg:"55"},{r:"8",kg:"60"},{r:"8",kg:"65"}],note:"Full hamstring stretch.",machine:"Olympic Barbell",muscle:"Hams·Glutes",prog:"+5kg/wk → 80kg"},
+{name:"Technogym Leg Press",s:"4 sets",kg:"120-160kg",kgd:[{r:"12",kg:"120"},{r:"10",kg:"140"},{r:"10",kg:"150"},{r:"8",kg:"160"}],note:"After squats = pre-fatigued.",machine:"Technogym Selection Leg Press",muscle:"Quads·Glutes",prog:"+10kg/wk → 200kg"},
+{name:"Bulgarian Split Squat",s:"3 sets",kg:"12-16kg each",kgd:[{r:"10/leg",kg:"12"},{r:"10/leg",kg:"14"},{r:"8/leg",kg:"16"}],note:"Deep stretch.",machine:"Technogym Flat Bench + Dumbbells",muscle:"Quads·Glutes",prog:"+2kg/2wk → 20kg"},
+{name:"Technogym Leg Curl",s:"4 sets",kg:"30-45kg",kgd:[{r:"12",kg:"30"},{r:"12",kg:"35"},{r:"10",kg:"40"},{r:"10",kg:"45"}],note:"Squeeze top.",machine:"Technogym Selection Leg Curl",muscle:"Hamstrings",prog:"+5kg → 55kg"},
+{name:"Standing Calf Raises",s:"5 sets",kg:"80-100kg",kgd:[{r:"20",kg:"80"},{r:"20",kg:"80"},{r:"20",kg:"90"},{r:"20",kg:"90"},{r:"20",kg:"100"}],note:"Full range. VEIN PREVENTION.",machine:"Technogym Smith Machine",muscle:"Calves",prog:"+10kg → 130kg"},
+{name:"Hanging Leg Raises",s:"3×12-15",kg:"BW",kgd:[],note:"Knees to chest or straight.",machine:"Pull-up Bar / Captain's Chair",muscle:"Lower abs",prog:"Straight legs then +ankle weight"},
+{name:"Skill Bike HIIT",s:"1×10 min",kg:"-",kgd:[],note:"30s hard / 30s easy × 10.",machine:"Technogym Skill Bike",muscle:"HIIT",prog:"Build to 12 min"},
+]},
+{name:"DAY 4 — UPPER (Volume)",focus:"Full Upper — HYPERTROPHY",ex:[
+{name:"Warm-up",s:"1×5 min",kg:"-",kgd:[],note:"Any cardio.",machine:"Any Technogym cardio",muscle:"Warm-up",prog:""},
+{name:"Incline Barbell Press",s:"4 sets",kg:"35-50kg",kgd:[{r:"12",kg:"35"},{r:"10",kg:"40"},{r:"10",kg:"45"},{r:"8",kg:"50"}],note:"Focus on squeeze.",machine:"Incline Bench + Olympic Barbell",muscle:"Upper chest",prog:"+2.5kg/wk → 60kg"},
+{name:"Cable Chest Fly",s:"3 sets",kg:"10-15kg/side",kgd:[{r:"15",kg:"10"},{r:"12",kg:"12.5"},{r:"12",kg:"15"}],note:"Mid cables. Squeeze center.",machine:"Technogym Dual Adjustable Pulley",muscle:"Chest",prog:"+2.5kg → 17.5kg"},
+{name:"Lat Machine V-handle",s:"4 sets",kg:"40-55kg",kgd:[{r:"12",kg:"40"},{r:"10",kg:"45"},{r:"10",kg:"50"},{r:"8",kg:"55"}],note:"Pull to sternum.",machine:"Technogym Selection Lat Machine",muscle:"Lats",prog:"+5kg → 65kg"},
+{name:"Seated Cable Row Wide",s:"4 sets",kg:"35-50kg",kgd:[{r:"12",kg:"35"},{r:"10",kg:"40"},{r:"10",kg:"45"},{r:"8",kg:"50"}],note:"Wide bar. Squeeze shoulder blades.",machine:"Technogym Cable Row Station",muscle:"Upper back",prog:"+5kg → 60kg"},
+{name:"Arnold Press",s:"3 sets",kg:"12-16kg",kgd:[{r:"12",kg:"12"},{r:"10",kg:"14"},{r:"10",kg:"16"}],note:"Full rotation.",machine:"Technogym Dumbbells + Adjustable Bench",muscle:"All delts",prog:"+2kg → 20kg"},
+{name:"Rear Delt Cable Fly",s:"3 sets",kg:"5-7.5kg",kgd:[{r:"15",kg:"5"},{r:"15",kg:"7.5"},{r:"12",kg:"7.5"}],note:"High cables crossed.",machine:"Technogym Dual Adjustable Pulley",muscle:"Rear delts",prog:"+2.5kg → 12.5kg"},
+{name:"SS: DB Curls + Pushdowns",s:"4 sets",kg:"10-14 / 17.5-25",kgd:[{r:"12+12",kg:"10/17.5"},{r:"12+12",kg:"12/20"},{r:"10+10",kg:"12/22.5"},{r:"10+10",kg:"14/25"}],note:"No rest between. Arms pump.",machine:"Technogym Dumbbells + Cable Station",muscle:"Arms",prog:"+2kg DB / +5kg cable"},
+{name:"Incline Walk",s:"1×20 min",kg:"-",kgd:[],note:"12%, 5.5 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:""},
+]},
+{name:"DAY 5 — LOWER (Volume)",focus:"Full Legs — HYPERTROPHY",ex:[
+{name:"Skill Bike Warm-up",s:"1×8 min",kg:"-",kgd:[],note:"Easy.",machine:"Technogym Skill Bike",muscle:"Warm-up",prog:""},
+{name:"Front/Goblet Squat",s:"4 sets",kg:"25-40kg",kgd:[{r:"12",kg:"25"},{r:"10",kg:"30"},{r:"10",kg:"35"},{r:"10",kg:"40"}],note:"Quad focused. Stay upright.",machine:"Olympic Barbell / Technogym Dumbbell",muscle:"Quads",prog:"+2.5kg/wk → 50kg"},
+{name:"Barbell Hip Thrust",s:"4 sets",kg:"60-80kg",kgd:[{r:"12",kg:"60"},{r:"12",kg:"65"},{r:"10",kg:"70"},{r:"10",kg:"80"}],note:"Back on bench. Squeeze glutes 2s.",machine:"Flat Bench + Olympic Barbell + Pad",muscle:"Glutes",prog:"+5kg/wk → 100kg"},
+{name:"Technogym Leg Extension",s:"4 sets",kg:"30-45kg",kgd:[{r:"15",kg:"30"},{r:"12",kg:"35"},{r:"12",kg:"40"},{r:"10",kg:"45"}],note:"Slow eccentric. Pause top.",machine:"Technogym Selection Leg Extension",muscle:"Quads",prog:"+5kg → 55kg"},
+{name:"Technogym Leg Curl",s:"4 sets",kg:"25-40kg",kgd:[{r:"15",kg:"25"},{r:"12",kg:"30"},{r:"12",kg:"35"},{r:"10",kg:"40"}],note:"Focus contraction.",machine:"Technogym Selection Leg Curl",muscle:"Hamstrings",prog:"+5kg → 50kg"},
+{name:"Walking Lunges",s:"3 sets",kg:"12-16kg",kgd:[{r:"14/leg",kg:"12"},{r:"14/leg",kg:"14"},{r:"12/leg",kg:"16"}],note:"Long stride.",machine:"Technogym Dumbbells",muscle:"Quads·Glutes",prog:"+2kg → 20kg"},
+{name:"Standing Calf Raises",s:"5 sets",kg:"80-100kg",kgd:[{r:"20",kg:"80"},{r:"20",kg:"80"},{r:"20",kg:"90"},{r:"20",kg:"90"},{r:"20",kg:"100"}],note:"Always. Full range.",machine:"Technogym Smith Machine",muscle:"Calves",prog:"+10kg → 130kg"},
+{name:"Cable Woodchops",s:"3 sets",kg:"10-15kg",kgd:[{r:"12/s",kg:"10"},{r:"12/s",kg:"12.5"},{r:"12/s",kg:"15"}],note:"High to low.",machine:"Technogym Cable Station",muscle:"Obliques",prog:"+2.5kg → 20kg"},
+{name:"Plank",s:"3×60s",kg:"BW/+10kg",kgd:[],note:"Squeeze everything.",machine:"Exercise Mat / Weight Plate",muscle:"Core",prog:"Add plate on back"},
+{name:"Incline Walk",s:"1×15 min",kg:"-",kgd:[],note:"10%, 5.5 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:""},
+]},
+]},
+// ═══ PHASE 3 ═══
+{name:"Phase 3",weeks:"Weeks 9-16+",title:"Peak Fat Loss",desc:"5-6 days/week. Heavy + drop sets, supersets, giant sets. DELOAD every 4th week.",schedule:"Mon-Fri train · Sat swim/hike · Sun rest",progression:"+2.5kg barbells every 2 WEEKS. +5kg machines monthly. Use drop sets to push past plateaus. Deload wk4: reduce 40%, same reps.",days:[
+{name:"DAY 1 — PUSH (Drops+Heavy)",focus:"Drop sets + compounds",ex:[
+{name:"Warm-up",s:"1×5 min",kg:"-",kgd:[],note:"6 km/h, 5%.",machine:"Technogym Skill Run",muscle:"Warm-up",prog:""},
+{name:"Barbell Bench Press",s:"5 sets",kg:"65-85kg",kgd:[{r:"5",kg:"65"},{r:"5",kg:"70"},{r:"3",kg:"75"},{r:"3",kg:"80"},{r:"3+drop",kg:"85→55 fail"}],note:"HEAVY. Last set: drop to 55kg, to failure. Spotter required.",machine:"Flat Bench + Olympic Barbell",muscle:"Chest",prog:"+2.5kg/2wk → 95kg×3 by wk16"},
+{name:"Incline DB Press + Drop",s:"4 sets",kg:"22-28kg",kgd:[{r:"10",kg:"22"},{r:"8",kg:"24"},{r:"8",kg:"26"},{r:"6+drop",kg:"28→16 fail"}],note:"Last set: drop to 16kg, to failure.",machine:"Technogym Adjustable Bench + Dumbbells",muscle:"Upper chest",prog:"+2kg/month → 32kg"},
+{name:"Pectoral Machine Triple Drop",s:"3 sets",kg:"50→35→20",kgd:[{r:"12",kg:"50"},{r:"10",kg:"55"},{r:"10+drop",kg:"60→45→25 fail"}],note:"3rd set: triple drop to failure each step.",machine:"Technogym Selection Pectoral Machine",muscle:"Inner chest",prog:"+5kg starting weight monthly"},
+{name:"Standing OHP",s:"4 sets",kg:"42.5-55kg",kgd:[{r:"8",kg:"42.5"},{r:"6",kg:"47.5"},{r:"6",kg:"50"},{r:"4",kg:"55"}],note:"Heavy strict press.",machine:"Olympic Barbell",muscle:"Shoulders",prog:"+2.5kg/2wk → 60kg"},
+{name:"SS: Lateral + Front Raise",s:"4×12 each",kg:"8-10kg",kgd:[{r:"12+12",kg:"8"},{r:"12+12",kg:"8"},{r:"12+12",kg:"10"},{r:"12+12",kg:"10"}],note:"No rest between.",machine:"Technogym Dumbbells",muscle:"Delts",prog:"+1kg/month"},
+{name:"Weighted Dips",s:"4 sets",kg:"BW+5→20kg",kgd:[{r:"12",kg:"BW+5"},{r:"10",kg:"BW+10"},{r:"8",kg:"BW+15"},{r:"8",kg:"BW+20"}],note:"Weight belt. Forward lean.",machine:"Dip Station + Weight Belt",muscle:"Chest·Triceps",prog:"+5kg/month → BW+30"},
+{name:"SS: Skull Crushers + CG Bench",s:"3 sets",kg:"22.5-30kg",kgd:[{r:"10+8",kg:"22.5"},{r:"10+8",kg:"25"},{r:"8+6",kg:"30"}],note:"Same EZ bar. Skulls then close grip bench.",machine:"EZ Curl Bar + Flat Bench",muscle:"Triceps",prog:"+2.5kg/month → 35kg"},
+{name:"HIIT Bike",s:"1×12 min",kg:"-",kgd:[],note:"30s MAX / 30s rest × 12.",machine:"Technogym Skill Bike",muscle:"HIIT",prog:"Increase resistance weekly"},
+]},
+{name:"DAY 2 — PULL (Heavy+SS)",focus:"Heavy + supersets",ex:[
+{name:"Rowing",s:"1×5 min",kg:"-",kgd:[],note:"Easy.",machine:"Technogym Skillrow",muscle:"Warm-up",prog:""},
+{name:"Deadlift",s:"5 sets",kg:"90-120kg",kgd:[{r:"5",kg:"90"},{r:"5",kg:"100"},{r:"3",kg:"105"},{r:"3",kg:"110"},{r:"3",kg:"120"}],note:"HEAVY. Belt required.",machine:"Olympic Barbell + Deadlift Platform",muscle:"Full posterior",prog:"+2.5kg/2wk → 130kg×3"},
+{name:"Weighted Pull-ups/Pulldown",s:"4 sets",kg:"BW+0→10 or 55-70kg",kgd:[{r:"8",kg:"55"},{r:"6",kg:"60"},{r:"6",kg:"65"},{r:"5",kg:"70"}],note:"Heavy pulldown or add weight to pull-ups.",machine:"Technogym Selection Lat Machine / Pull-up Bar",muscle:"Lats",prog:"+5kg/month → 80kg pulldown"},
+{name:"Barbell Row",s:"4 sets",kg:"50-65kg",kgd:[{r:"8",kg:"50"},{r:"8",kg:"55"},{r:"6",kg:"60"},{r:"6",kg:"65"}],note:"Strict form.",machine:"Olympic Barbell",muscle:"Upper back",prog:"+2.5kg/2wk → 72.5kg"},
+{name:"SS: DB Row + Face Pulls",s:"4 sets",kg:"22-26 / 15-20",kgd:[{r:"10+15",kg:"22/15"},{r:"10+15",kg:"24/17.5"},{r:"8+15",kg:"24/17.5"},{r:"8+15",kg:"26/20"}],note:"No rest between.",machine:"Dumbbell + Technogym Dual Adjustable Pulley",muscle:"Back·Rear delts",prog:"+2kg DB / +2.5kg cable"},
+{name:"Low Row Triple Drop",s:"3 sets",kg:"55→40→25",kgd:[{r:"12",kg:"50"},{r:"10",kg:"55"},{r:"10+drop",kg:"60→45→30 fail"}],note:"Last set triple drop.",machine:"Technogym Selection Low Row",muscle:"Mid back",prog:"+5kg starting"},
+{name:"Barbell Curl 21s",s:"3 sets",kg:"20-25kg",kgd:[{r:"21",kg:"20"},{r:"21",kg:"22.5"},{r:"21",kg:"25"}],note:"7 bottom + 7 top + 7 full.",machine:"EZ Curl Bar",muscle:"Biceps",prog:"+2.5kg/month → 30kg"},
+{name:"SS: Hammer + Reverse Curl",s:"3 sets",kg:"14-16 / 15-17.5",kgd:[{r:"10+10",kg:"14/15"},{r:"10+10",kg:"14/15"},{r:"10+10",kg:"16/17.5"}],note:"Back to back.",machine:"Dumbbells + EZ Curl Bar",muscle:"Arms",prog:"+2kg/+2.5kg"},
+{name:"Incline Walk",s:"1×20 min",kg:"-",kgd:[],note:"12%, 6 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:""},
+]},
+{name:"DAY 3 — LEGS (Heavy+Drops)",focus:"Heavy + mechanical drops",ex:[
+{name:"Skill Bike",s:"1×8 min",kg:"-",kgd:[],note:"Easy.",machine:"Technogym Skill Bike",muscle:"Warm-up",prog:""},
+{name:"Barbell Back Squat",s:"5 sets",kg:"75-95kg",kgd:[{r:"6",kg:"75"},{r:"5",kg:"80"},{r:"5",kg:"85"},{r:"3",kg:"90"},{r:"3+drop",kg:"95→60 fail"}],note:"HEAVY. Belt. Last set strip to 60kg max reps.",machine:"Squat Rack + Olympic Barbell",muscle:"Full legs",prog:"+2.5kg/2wk → 105kg×3"},
+{name:"Romanian Deadlift",s:"4 sets",kg:"65-85kg",kgd:[{r:"10",kg:"65"},{r:"8",kg:"70"},{r:"8",kg:"80"},{r:"6",kg:"85"}],note:"Heavy. Full stretch.",machine:"Olympic Barbell",muscle:"Hamstrings",prog:"+2.5kg/2wk → 95kg"},
+{name:"Leg Press Mech Drop",s:"4 sets",kg:"160-200kg",kgd:[{r:"10",kg:"160"},{r:"10",kg:"180"},{r:"10",kg:"190"},{r:"10+10+10",kg:"200 wide→norm→narrow"}],note:"Last set: change stance no rest.",machine:"Technogym Selection Leg Press",muscle:"Quads",prog:"+10kg/month → 230kg"},
+{name:"SS: Leg Ext + Leg Curl",s:"4 sets",kg:"40-50 / 35-45",kgd:[{r:"12+12",kg:"40/35"},{r:"12+12",kg:"45/40"},{r:"10+10",kg:"45/40"},{r:"10+10",kg:"50/45"}],note:"No rest between. Brutal pump.",machine:"Technogym Selection Leg Extension + Leg Curl",muscle:"Quads·Hams",prog:"+5kg/month each"},
+{name:"Barbell Hip Thrust",s:"4 sets",kg:"80-110kg",kgd:[{r:"12",kg:"80"},{r:"10",kg:"90"},{r:"10",kg:"100"},{r:"8",kg:"110"}],note:"Heavy. 2s squeeze.",machine:"Flat Bench + Olympic Barbell + Pad",muscle:"Glutes",prog:"+5kg/2wk → 120kg"},
+{name:"Calf Giant Set",s:"4 sets",kg:"100-120kg",kgd:[{r:"15+15+15",kg:"100"},{r:"15+15+15",kg:"100"},{r:"15+15+15",kg:"110"},{r:"15+15+15",kg:"120"}],note:"Forward + out + in. No rest.",machine:"Technogym Smith Machine",muscle:"Calves all",prog:"+10kg/month → 140kg"},
+{name:"Hanging Leg Raises",s:"4×15",kg:"BW/+2kg",kgd:[],note:"Straight legs.",machine:"Pull-up Bar",muscle:"Core",prog:"Add ankle weight"},
+{name:"Skill Bike HIIT",s:"1×10 min",kg:"-",kgd:[],note:"20s MAX / 40s × 10.",machine:"Technogym Skill Bike",muscle:"HIIT",prog:""},
+]},
+{name:"DAY 4 — UPPER (Pump)",focus:"Supersets·drops·volume",ex:[
+{name:"Warm-up",s:"1×5 min",kg:"-",kgd:[],note:"Any cardio.",machine:"Any",muscle:"Warm-up",prog:""},
+{name:"SS: Incline DB + Pullover",s:"4 sets",kg:"20-24 / 18-22",kgd:[{r:"10+12",kg:"20/18"},{r:"10+12",kg:"22/20"},{r:"8+10",kg:"22/20"},{r:"8+10",kg:"24/22"}],note:"Chest+lats superset.",machine:"Technogym Adjustable Bench + Dumbbells",muscle:"Chest·Lats",prog:"+2kg/month"},
+{name:"Chest Press Triple Drop",s:"3 sets",kg:"50→35→20",kgd:[{r:"10",kg:"50"},{r:"10",kg:"55"},{r:"10+drop",kg:"60→45→25 fail"}],note:"Triple drop each.",machine:"Technogym Selection Chest Press",muscle:"Chest",prog:"+5kg starting"},
+{name:"Lat Machine Wide+Close",s:"4 sets",kg:"50-60",kgd:[{r:"10+10",kg:"50/45"},{r:"10+10",kg:"50/45"},{r:"8+8",kg:"55/50"},{r:"8+8",kg:"60/55"}],note:"Wide 10 then V-handle 10.",machine:"Technogym Selection Lat Machine",muscle:"Lats",prog:"+5kg/month"},
+{name:"Arnold Press",s:"4 sets",kg:"16-20kg",kgd:[{r:"12",kg:"16"},{r:"10",kg:"18"},{r:"10",kg:"18"},{r:"8",kg:"20"}],note:"Full rotation.",machine:"Technogym Dumbbells",muscle:"Shoulders",prog:"+2kg/month → 24kg"},
+{name:"Giant: Lat+Front+Rear",s:"3×12 each",kg:"8-10kg",kgd:[{r:"12+12+12",kg:"8"},{r:"12+12+12",kg:"8"},{r:"12+12+12",kg:"10"}],note:"36 reps/set.",machine:"Technogym Dumbbells",muscle:"All delts",prog:"+1kg when clean"},
+{name:"SS: Curl 21s + Dips",s:"3 sets",kg:"22.5 / BW+10",kgd:[{r:"21+12",kg:"22.5/BW+10"},{r:"21+10",kg:"25/BW+10"},{r:"21+8",kg:"25/BW+15"}],note:"Arms finisher.",machine:"EZ Curl Bar + Dip Station",muscle:"Arms",prog:"+2.5kg each/month"},
+{name:"Incline Walk",s:"1×20 min",kg:"-",kgd:[],note:"12%, 6 km/h.",machine:"Technogym Skill Run",muscle:"Fat burn",prog:""},
+]},
+{name:"DAY 5 — LOWER (Volume+HIIT)",focus:"High reps·finishers",ex:[
+{name:"Skill Bike",s:"1×8 min",kg:"-",kgd:[],note:"Easy.",machine:"Technogym Skill Bike",muscle:"Warm-up",prog:""},
+{name:"Front Squat",s:"4 sets",kg:"40-55kg",kgd:[{r:"10",kg:"40"},{r:"10",kg:"45"},{r:"8",kg:"50"},{r:"8",kg:"55"}],note:"Quad focused.",machine:"Squat Rack + Olympic Barbell",muscle:"Quads",prog:"+2.5kg/2wk → 65kg"},
+{name:"Sumo Deadlift",s:"4 sets",kg:"65-85kg",kgd:[{r:"10",kg:"65"},{r:"8",kg:"70"},{r:"8",kg:"80"},{r:"6",kg:"85"}],note:"Wide stance. Inner thighs.",machine:"Olympic Barbell",muscle:"Glutes·Inner thighs",prog:"+5kg/2wk → 100kg"},
+{name:"Single-Leg Press",s:"3 sets",kg:"50-70kg",kgd:[{r:"12/leg",kg:"50"},{r:"12/leg",kg:"60"},{r:"10/leg",kg:"70"}],note:"Fix imbalances.",machine:"Technogym Selection Leg Press",muscle:"Quads",prog:"+5kg/month → 85kg"},
+{name:"SS: Ext + Lunges",s:"3 sets",kg:"40-50 / 14-18",kgd:[{r:"15+12/leg",kg:"40/14"},{r:"12+12/leg",kg:"45/16"},{r:"12+10/leg",kg:"50/18"}],note:"Quad finisher.",machine:"Technogym Leg Extension + Dumbbells",muscle:"Quads",prog:"+5kg / +2kg"},
+{name:"Calf Raises",s:"5 sets",kg:"100-120kg",kgd:[{r:"20",kg:"100"},{r:"20",kg:"100"},{r:"20",kg:"110"},{r:"20",kg:"110"},{r:"20",kg:"120"}],note:"Full range. Always.",machine:"Technogym Smith Machine",muscle:"Calves",prog:"+10kg/month"},
+{name:"Ab Circuit",s:"3 rounds",kg:"15/BW/+10",kgd:[],note:"Woodchop 12/s + Dead Bug 12/s + Plank 45s.",machine:"Cable Station + Mat",muscle:"Core",prog:"+2.5kg cable"},
+{name:"Skill Bike HIIT",s:"1×12 min",kg:"-",kgd:[],note:"30s/30s × 12.",machine:"Technogym Skill Bike",muscle:"HIIT",prog:"Increase resistance"},
+]},
+]},
+];
+// ─── MEALS WITH SPANISH PRICES ───
+var ML={
+training:{label:"Training Day",cal:"2,100",macros:"P:180g · C:180g · F:60g",weekly:"~€45-55/week",meals:[
+{time:"Pre-train 7:00",name:"Fasted Prep",items:[
+{i:"Black coffee",price:"€0.08",store:"Hacendado (Mercadona) 250g ~€2.50 ÷ 30"},
+{i:"5g creatine ON in water",price:"€0.30",store:"Already purchased"},
+{i:"500ml water",price:"€0.03",store:"Bezoya 8L pack Mercadona €1.15"},
+],cal:0},
+{time:"12:00-13:00",name:"Break Fast",items:[
+{i:"4 whole eggs scrambled w/ spinach, tomato, onion",price:"€1.10",store:"Mercadona: 12 eggs €2.39 (€0.80) + spinach €0.89 bag (€0.20) + tomato (€0.10)"},
+{i:"80g oats w/ water + cinnamon",price:"€0.15",store:"Hacendado oats 500g €0.95 → 80g = €0.15"},
+{i:"½ avocado",price:"€0.75",store:"Mercadona: 2 avocados €1.50"},
+{i:"1 scoop ON Whey (if needed)",price:"€0.90",store:"Gold Standard 2.27kg ~€55 ÷ 60 scoops"},
+],cal:720},
+{time:"16:00",name:"Main Meal",items:[
+{i:"220g chicken breast (raw)",price:"€1.55",store:"Mercadona: pechuga pollo 1kg €7.05 → 220g = €1.55"},
+{i:"200g brown rice (cooked)",price:"€0.12",store:"Hacendado arroz integral 1kg €1.25 → 80g dry = €0.12"},
+{i:"Large salad + 1 tbsp olive oil + lemon",price:"€0.65",store:"Mercadona: lechuga €0.79, tomate, pepino ~€0.50 + AOVE €0.15"},
+],cal:680},
+{time:"19:00-19:30",name:"Dinner",items:[
+{i:"200g salmon fillet",price:"€2.80",store:"Mercadona: salmón fresco bandeja ~€7/500g → 200g = €2.80. Alt: Lidl €6.50/500g"},
+{i:"300g roasted veg (broccoli, zucchini)",price:"€0.85",store:"Mercadona: brócoli €1.69/500g (€1.01) + calabacín €0.89/500g"},
+{i:"100g chickpeas",price:"€0.18",store:"Hacendado garbanzos cocidos 570g €0.72"},
+{i:"1 tbsp olive oil",price:"€0.15",store:"Hacendado AOVE 1L €5.29"},
+],cal:580},
+{time:"Snack",name:"If hungry",items:[
+{i:"200g Greek yogurt 0% + 25g walnuts",price:"€0.75",store:"Mercadona: yogur griego natural 0% 500g €1.55 (€0.62) + nueces €0.13"},
+],cal:220},
+]},
+rest:{label:"Rest Day",cal:"1,750",macros:"P:170g · C:110g · F:70g",weekly:"~€35-45/week",meals:[
+{time:"Morning",name:"Fasting",items:[
+{i:"Black coffee or green tea",price:"€0.08",store:"Hacendado"},
+{i:"5g creatine ON + 1L water",price:"€0.36",store:""},
+],cal:0},
+{time:"12:00-13:00",name:"Break Fast",items:[
+{i:"Shakshuka: 3 eggs, tomato sauce, harissa",price:"€0.90",store:"3 eggs €0.60 + tomate frito €0.15 + harissa €0.15"},
+{i:"1 slice whole grain bread",price:"€0.10",store:"Hacendado pan integral molde €1.09/20 rebanadas"},
+{i:"Cucumber + olives",price:"€0.30",store:"Pepino €0.15 + aceitunas €0.15"},
+],cal:480},
+{time:"16:00",name:"Lunch",items:[
+{i:"Tuna salad: 150g tuna, chickpeas, tomato",price:"€1.05",store:"Hacendado atún claro 3×80g €2.45 → 150g = €0.92 + garbanzos €0.13"},
+{i:"1 pita integral",price:"€0.25",store:"Mercadona pan pita integral 4u €1.00"},
+],cal:520},
+{time:"19:00-19:30",name:"Dinner",items:[
+{i:"180g sardines or mackerel (omega-3!)",price:"€1.40",store:"Mercadona: sardinas frescas €5.50/kg → 180g = €0.99. Caballa €7.50/kg → €1.35"},
+{i:"Steamed vegetables + green salad",price:"€0.70",store:"Verdura variada Mercadona/Lidl"},
+],cal:420},
+{time:"Snack",name:"Between meals",items:[
+{i:"1 scoop ON Whey + 30g mixed nuts",price:"€1.15",store:"Whey €0.90 + nueces/almendras mix €0.25"},
+],cal:280},
+]},
+prep:{label:"Sunday Meal Prep",cal:null,macros:"Full week shopping list",weekly:"~€55-65 TOTAL per week",meals:[
+{time:"🛒 PROTEINS ~€22-28",name:"Buy Sunday",items:[
+{i:"1.5kg chicken breast",price:"€10.58",store:"Mercadona pechuga €7.05/kg. CHEAPER: Lidl €6.49/kg = €9.74"},
+{i:"500g turkey mince",price:"€3.25",store:"Mercadona pavo picado 400g €2.60. Lidl 500g €3.25"},
+{i:"400g salmon fillets",price:"€5.60",store:"Mercadona ~€14/kg. CHEAPER: Lidl ~€12.50/kg = €5.00"},
+{i:"12 eggs (1 dozen)",price:"€2.39",store:"Mercadona huevos L 12u €2.39. DIA €2.19"},
+{i:"5 cans tuna",price:"€4.08",store:"Hacendado atún claro 3×80g €2.45 → 5 cans = €4.08"},
+{i:"400g sardines/mackerel (1 week)",price:"€2.75",store:"Mercadona sardinas frescas €5.50/kg"},
+],cal:null},
+{time:"🛒 CARBS ~€6-8",name:"Buy Sunday",items:[
+{i:"1kg brown rice",price:"€1.25",store:"Hacendado arroz integral 1kg €1.25"},
+{i:"1kg sweet potatoes",price:"€1.79",store:"Mercadona boniato €1.79/kg. Lidl ~€1.69"},
+{i:"500g oats",price:"€0.95",store:"Hacendado copos avena 500g €0.95"},
+{i:"3 cans chickpeas + 2 cans lentils",price:"€3.60",store:"Hacendado garbanzos 570g €0.72 each"},
+{i:"1 pack whole grain bread",price:"€1.09",store:"Hacendado integral molde"},
+],cal:null},
+{time:"🛒 VEGETABLES ~€8-10",name:"Buy Sunday",items:[
+{i:"2 heads broccoli",price:"€2.20",store:"Mercadona brócoli €1.69/500g. Lidl €1.39"},
+{i:"Zucchini, peppers, eggplant",price:"€2.50",store:"Calabacín €0.89, pimiento €1.29, berenjena €0.79 (Mercadona/Lidl)"},
+{i:"3 bags spinach",price:"€2.67",store:"Mercadona espinacas bolsa 300g €0.89"},
+{i:"Tomatoes, cucumbers, lettuce (week)",price:"€2.50",store:"Tomate €1.49/kg, pepino €0.89, lechuga €0.79"},
+],cal:null},
+{time:"🛒 SNACKS + FATS ~€8-10",name:"Buy Sunday",items:[
+{i:"1kg Greek yogurt 0%",price:"€1.55",store:"Mercadona yogur griego 0% 500g €1.55 × 2 = €3.10 or Lidl Milbona 1kg €1.99"},
+{i:"200g mixed nuts (almonds + walnuts)",price:"€2.50",store:"Mercadona nueces 200g €2.49. Almendras 200g €2.59. Split weekly"},
+{i:"5 apples + bananas",price:"€2.00",store:"Mercadona manzanas €1.95/kg, plátanos €1.15/kg"},
+{i:"100g dark chocolate 85%",price:"€1.39",store:"Hacendado chocolate negro 85% 100g €1.39"},
+{i:"1L olive oil (monthly)",price:"€1.06/wk",store:"Hacendado AOVE 1L €5.29 → lasts ~5 weeks"},
+],cal:null},
+{time:"💰 WEEKLY TOTAL",name:"Budget Summary",items:[
+{i:"Proteins: ~€25 | Carbs: ~€7 | Veg: ~€9 | Snacks: ~€8 | Extras: ~€5",price:"~€55-65",store:"TOTAL per week. Cheapest at Lidl for meat/fish, Mercadona for packaged goods, DIA for eggs."},
+{i:"Monthly food budget: ~€220-260",price:"€240 avg",store:"This is MUCH cheaper than eating out. A menu del día is €12-15 = €60-75/week eating out!"},
+],cal:null},
+]},
+};
+
+var SUPPS=[
+{name:"ON Gold Standard Whey",dose:"1-2 scoops/day",when:"Post-workout or between meals",note:"24g protein/scoop. Water only.",price:"~€55/2.27kg (2 months)"},
+{name:"ON Creatine Monohydrate",dose:"5g/day",when:"Morning with coffee",note:"Already purchased.",price:"~€20/300g (2 months)"},
+{name:"Optisana Vitamina D3 (Lidl)",dose:"1 capsule/day (2000 IU)",when:"With lunch (fat-soluble)",note:"50µg = 2000 IU. Perfect dose. You have this ✅",price:"~€4/60 caps (2 months)"},
+{name:"Omega-3 Fish Oil",dose:"Take 3 capsules/day",when:"1 with each meal",note:"Your current Omega-3 is LOW dose (200mg EPA + 100mg DHA/cap). Take 3 caps = 900mg. Consider upgrading to high-concentrate brand (1000mg+/cap).",price:"Current: ~€6/60 caps. Better: Solgar ~€18/120 caps Amazon.es"},
+{name:"Nootropic (Bacopa+Ashwagandha+GABA)",dose:"1 capsule/day",when:"With break-fast meal 12-13h",note:"Good for focus & stress. Ashwagandha helps cortisol & sleep. You have this ✅",price:"~€8/30 caps (1 month)"},
+{name:"Magnesium Glycinate",dose:"400mg",when:"Before bed 21:00",note:"NEED TO BUY. Sleep + recovery + anti-anxiety. Get glycinate form (not oxide). Mercadona or Amazon.es.",price:"~€12/120 caps (4 months)"},
+{name:"⚠️ Optisana Colesterol (Lidl)",dose:"DON'T TAKE YET",when:"—",note:"Contains red yeast rice (natural statin). Your cholesterol is only slightly high (204). Try diet+exercise+omega-3 for 6 months first, retest, then decide with doctor.",price:"Keep it aside for now"},
+];
+// ─── RENDER ───
+function rr(){var a=document.getElementById('app');switch(tab){case 'home':a.innerHTML=rH();break;case 'train':a.innerHTML=rT();break;case 'eat':a.innerHTML=rE();break;case 'track':a.innerHTML=rTk();break;}window.scrollTo(0,0);}
+
+function rH(){
+var l=W.length>0?W[W.length-1].kg:S,lost=(S-l).toFixed(1),bmi=(l/(1.88*1.88)).toFixed(1),tg=(l-90).toFixed(1);
+var nBtn=notifOn?'<div class="notif-bar"><span style="font-size:12px;color:var(--g)">🔔 Reminders ON</span><button class="notif-btn" style="background:var(--t3)" onclick="localStorage.removeItem(\'notif\');notifOn=false;rr()">Turn Off</button></div>':'<div class="notif-bar"><span style="font-size:12px;color:var(--t2)">🔕 Daily reminders off</span><button class="notif-btn" onclick="setupNotif()">Enable Reminders</button></div>';
+return '<div style="margin-bottom:20px"><h2 style="font-size:22px;font-weight:800">Ahmed\'s Plan</h2><p style="font-size:13px;color:var(--t2);margin-top:4px">'+S+' &rarr; 90 kg</p></div>'+nBtn+
+'<div class="sr"><div class="sb"><div style="font-size:11px;color:var(--t2)">Current</div><div style="font-size:20px;font-weight:800">'+l+' kg</div><div style="font-size:10px;color:var(--t3)">BMI '+bmi+'</div></div><div class="sb"><div style="font-size:11px;color:var(--t2)">Lost</div><div style="font-size:20px;font-weight:800;color:'+(parseFloat(lost)>0?'var(--g)':'var(--t3)')+'">'+lost+' kg</div></div><div class="sb"><div style="font-size:11px;color:var(--t2)">To Goal</div><div style="font-size:20px;font-weight:800;color:var(--y)">'+tg+' kg</div></div></div>'+
+'<div class="c ca"><div style="font-size:13px;font-weight:700;color:var(--r);margin-bottom:8px">Daily Schedule</div>'+
+[{t:"7:00",l:"Coffee + creatine + water",c:"var(--b)"},{t:"7:30-9:00",l:"Train fasted @ Sportrade",c:"var(--r)"},{t:"9:00-12:00",l:"Fasting — water/coffee only",c:"var(--t3)"},{t:"12:00-13:00",l:"Break fast — high protein",c:"var(--g)"},{t:"16:00",l:"Main meal",c:"var(--g)"},{t:"19:00-19:30",l:"Dinner",c:"var(--g)"},{t:"20:00",l:"Fasting starts",c:"var(--p)"},{t:"22:00",l:"Sleep (magnesium)",c:"var(--b)"}].map(function(i){return '<div style="display:flex;gap:10px;padding:6px 0"><div style="width:75px;font-size:11px;font-weight:700;color:'+i.c+';flex-shrink:0">'+i.t+'</div><div style="font-size:13px;color:var(--t2)">'+i.l+'</div></div>';}).join('')+'</div>'+
+'<div class="c cp"><div style="font-size:13px;font-weight:700;color:var(--p);margin-bottom:8px">Supplements</div>'+
+SUPPS.map(function(s){return '<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">'+s.name+'</span><span class="price-tag">'+s.price+'</span></div><div style="display:flex;justify-content:space-between;margin-top:2px"><span style="font-size:11px;color:var(--cy)">'+s.when+'</span><span style="font-size:11px;color:var(--y)">'+s.dose+'</span></div><div style="font-size:11px;color:var(--t3);margin-top:2px">'+s.note+'</div></div>';}).join('')+'</div>'+
+'<div class="c cy2"><div style="font-size:13px;font-weight:700;color:var(--y);margin-bottom:8px">Health Reminders</div>'+
+["Calf raises EVERY leg day 5×20 — veins","No training after 16h — sleep","No fasting >18h — epilepsy safety","Retest blood 6 months","Omega-3 daily for cholesterol","Swimming 1x/week","7-8h sleep minimum"].map(function(x){return '<div style="font-size:12px;color:var(--t2);padding:5px 0;display:flex;gap:8px"><span style="color:var(--y)">&bull;</span>'+x+'</div>';}).join('')+'</div>';
+}
+
+function rT(){
+var p=PH[ph];
+var h='<div class="pr">'+PH.map(function(x,i){return '<button class="p '+(ph===i?'a':'')+'" onclick="sp('+i+')">'+x.name+'</button>';}).join('')+'</div>'+
+'<div class="c"><div style="font-size:16px;font-weight:800">'+p.title+'</div><div style="font-size:11px;color:var(--r);font-weight:600;margin-top:2px">'+p.weeks+'</div><div style="font-size:12px;color:var(--t2);margin-top:6px;line-height:1.5">'+p.desc+'</div><div style="font-size:11px;color:var(--y);margin-top:6px">\ud83d\udcc5 '+p.schedule+'</div><div class="pb" style="margin-top:10px"><div class="pt">\ud83d\udcc8 '+p.progression+'</div></div></div>';
+
+p.days.forEach(function(d,di){
+h+='<div class="c" style="overflow:hidden;padding:0"><button class="dh" onclick="td('+di+')"><div style="text-align:left"><div style="font-size:14px;font-weight:700;color:var(--t)">'+d.name+'</div><div style="font-size:11px;color:var(--r);margin-top:2px">'+d.focus+'</div></div><div style="font-size:11px;color:var(--t3)">'+d.ex.length+' ex '+(oD===di?'\u25b2':'\u25bc')+'</div></button>';
+if(oD===di){
+h+='<div style="padding:0 14px 14px">';
+d.ex.forEach(function(e,ei){
+var k=di+'-'+ei;
+var wbox=e.kg!=='-'&&e.kg!=='BW'&&e.kg!=='BW/+10'&&e.kg!=='BW/+2kg'?'<div class="wb"><div class="wv">'+e.kg.split('\u2192')[0].split('/')[0].split('→')[0].trim()+'</div></div>':'';
+h+='<button class="eb" onclick="te(\''+k+'\')"><div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px"><div style="flex:1"><div style="font-size:13px;font-weight:600;line-height:1.3;color:var(--t)">'+e.name+'</div><div style="font-size:10px;color:var(--t3);margin-top:1px">'+e.muscle+'</div></div>'+wbox+'</div><div style="text-align:right;flex-shrink:0;margin-left:6px"><div style="font-size:12px;font-weight:800;color:var(--r)">'+e.s+'</div></div></button>';
+if(oE===k){
+h+='<div style="padding:4px 0 12px"><div style="background:var(--c2);border-radius:8px;padding:12px">';
+// Per-set weight breakdown
+if(e.kgd&&e.kgd.length>0){
+h+='<div style="margin-bottom:10px"><div style="font-size:11px;color:var(--o);font-weight:700;margin-bottom:6px">\ud83c\udfcb\ufe0f WEIGHT PER SET:</div><div class="set-row">';
+e.kgd.forEach(function(s,si){
+h+='<div class="set-pill"><div class="set-n">Set '+(si+1)+'</div><div class="set-v">'+s.kg+' kg</div><div class="set-n">×'+s.r+'</div></div>';
+});
+h+='</div></div>';
+}else if(e.kg!=='-'){
+h+='<div style="background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);border-radius:6px;padding:8px 10px;margin-bottom:8px"><div style="font-size:12px;font-weight:700;color:var(--o)">\ud83c\udfcb\ufe0f '+e.kg+'</div></div>';
+}
+h+='<div style="font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:8px">'+e.note+'</div>';
+if(e.prog) h+='<div class="pb"><div class="pt">\ud83d\udcc8 '+e.prog+'</div></div>';
+h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span style="background:rgba(59,130,246,.13);color:var(--b);padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600">\ud83c\udfcb\ufe0f '+e.machine+'</span><span style="background:rgba(34,197,94,.13);color:var(--g);padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600">\ud83d\udcaa '+e.muscle+'</span></div>';
+// YouTube video button
+var vq=encodeURIComponent('Technogym '+e.machine+' how to use tutorial');
+h+='<div onclick="openVid(\''+vq+'\')" class="vb">\u25b6\ufe0f Watch: '+e.machine+'</div>';
+// Warm-up tip for treadmill/bike exercises
+if(e.machine.indexOf('Skill Run')>-1 && e.name.indexOf('Warm')>-1){
+h+='<div class="warmup-tip"><div class="warmup-text">\u2699\ufe0f <strong>Setup:</strong> Press Quick Start → set Speed 5.5 km/h → Gradient 4-5% → MANUAL mode (don\'t use programs). Keep it steady.</div></div>';
+}
+if(e.machine.indexOf('Skill Bike')>-1 && e.name.indexOf('Warm')>-1){
+h+='<div class="warmup-tip"><div class="warmup-text">\u2699\ufe0f <strong>Setup:</strong> Quick Start → 70-80 RPM → Level 4-6 → MANUAL mode. Steady pace.</div></div>';
+}
+h+='</div></div>';
+}
+});
+h+='</div>';
+}
+h+='</div>';
+});
+return h;
+}
+
+function rE(){
+var p=ML[mt];
+var h='<div class="pr">'+ [['training','Training'],['rest','Rest Day'],['prep','Meal Prep']].map(function(x){return '<button class="p pg '+(mt===x[0]?'a':'')+'" onclick="sm(\''+x[0]+'\')" style="flex:1">'+x[1]+'</button>';}).join('')+'</div>';
+if(p.cal) h+='<div class="c" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:22px;font-weight:800">'+p.cal+' kcal</div><div style="font-size:12px;color:var(--t2)">'+p.macros+'</div></div><div style="text-align:right"><span class="price-tag" style="font-size:13px">'+p.weekly+'</span></div></div>';
+if(mt==='prep') h+='<div class="c co"><div style="font-size:13px;font-weight:700;color:var(--o);margin-bottom:4px">\ud83d\uded2 Sunday Shopping + Prep</div><div style="font-size:12px;color:var(--t2);line-height:1.5">Buy everything below. Cook 2-3 hours Sunday. Glass containers. Label by day. Prices from Mercadona, Lidl, DIA, Carrefour (March 2026, Madrid). <strong style="color:var(--g)">Best deals: Lidl for fresh meat/fish, Mercadona Hacendado for packaged goods, DIA for eggs.</strong></div></div>';
+p.meals.forEach(function(m){
+h+='<div class="c"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><div><div style="font-size:11px;font-weight:700;color:var(--y)">'+m.time+'</div><div style="font-size:14px;font-weight:700;margin-top:2px;color:var(--t)">'+m.name+'</div></div>'+(m.cal!==null?'<span style="font-size:12px;color:var(--t3)">'+m.cal+' kcal</span>':'')+'</div>';
+m.items.forEach(function(item){
+if(typeof item==='string'){
+h+='<div style="font-size:13px;color:var(--t2);padding:3px 0 3px 12px;border-left:2px solid var(--bd);margin-bottom:2px;line-height:1.5">'+item+'</div>';
+}else{
+h+='<div style="padding:6px 0 6px 12px;border-left:2px solid var(--bd);margin-bottom:3px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><div style="font-size:13px;color:var(--t2);line-height:1.4;flex:1">'+item.i+'</div>'+(item.price?'<span class="price-tag" style="flex-shrink:0">'+item.price+'</span>':'')+'</div>'+(item.store?'<div style="font-size:10px;color:var(--t3);margin-top:2px;line-height:1.4">\ud83c\udfea '+item.store+'</div>':'')+'</div>';
+}
+});
+h+='</div>';
+});
+if(mt!=='prep') h+='<div class="c cb"><div style="font-size:13px;font-weight:700;color:var(--cy);margin-bottom:6px">Protein Shake</div><div style="font-size:12px;color:var(--t2)">1 scoop ON Whey + 300ml water = 24g protein, ~120 kcal. <span class="price-tag">€0.90/shake</span></div></div><div class="c cg"><div style="font-size:13px;font-weight:700;color:var(--g);margin-bottom:6px">Cholesterol Foods Priority</div><div style="font-size:12px;color:var(--t2)">Oily fish 3x/week \u00b7 2 tbsp olive oil daily \u00b7 80g oats 4x/week \u00b7 30g nuts daily \u00b7 Legumes 4-5x/week</div></div>';
+return h;
+}
+
+function rTk(){
+var td=new Date().toISOString().split('T')[0];
+var h='<div style="font-size:18px;font-weight:800;margin-bottom:14px">Weight Tracker</div><div class="c"><div style="display:flex;gap:8px;margin-bottom:10px"><input type="date" id="wd" value="'+td+'" class="inp" style="flex:1"><input type="number" id="wk" placeholder="kg" step="0.1" class="inp" style="width:80px"></div><button class="btn" onclick="aw()">+ Add Weight</button></div>';
+if(W.length>1){
+var mx=Math.max(112,Math.max.apply(null,W.map(function(w){return w.kg;}))),mn=Math.min(85,Math.min.apply(null,W.map(function(w){return w.kg;}))),rg=mx-mn||1,gp=((mx-90)/rg)*100;
+var sw=Math.max(W.length*40,200);
+var pts=W.map(function(w,i){var x=W.length===1?100:(i/(W.length-1))*(sw-10);var y=((mx-w.kg)/rg)*175;return x+','+y;}).join(' ');
+var cir=W.map(function(w,i){var x=W.length===1?100:(i/(W.length-1))*(sw-10);var y=((mx-w.kg)/rg)*175;return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--r)"/>';}).join('');
+h+='<div class="c"><div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:10px">Progress</div><div style="position:relative;height:180px">'+
+[0,.25,.5,.75,1].map(function(f){return '<div style="position:absolute;left:0;top:'+f*100+'%;font-size:9px;color:var(--t3);transform:translateY(-50%)">'+(mx-f*rg).toFixed(0)+'</div><div style="position:absolute;left:30px;right:0;top:'+f*100+'%;height:1px;background:var(--bd)"></div>';}).join('')+
+'<div style="position:absolute;left:30px;right:0;top:'+gp+'%;height:1px;background:var(--g);opacity:.5"><span style="position:absolute;right:0;top:-12px;font-size:9px;color:var(--g)">Goal 90</span></div>'+
+'<svg viewBox="0 0 '+sw+' 180" style="position:absolute;left:30px;top:0;width:calc(100% - 30px);height:180px" preserveAspectRatio="none"><polyline fill="none" stroke="var(--r)" stroke-width="2" points="'+pts+'"/>'+cir+'</svg></div>'+
+'<div style="display:flex;justify-content:space-between;padding-left:30px"><span style="font-size:9px;color:var(--t3)">'+W[0].date+'</span><span style="font-size:9px;color:var(--t3)">'+W[W.length-1].date+'</span></div></div>';
+}
+h+='<div class="c"><div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:10px">History ('+W.length+')</div>';
+if(!W.length) h+='<div style="font-size:12px;color:var(--t3);padding:10px">No entries yet.</div>';
+W.slice().reverse().forEach(function(w,i){
+var ri=W.length-1-i,pv=ri>0?W[ri-1].kg:null,df=pv!==null?(w.kg-pv).toFixed(1):null;
+var dc=df!==null?(parseFloat(df)<0?'color:var(--g)':parseFloat(df)>0?'color:var(--r)':''):'';
+h+='<div class="we"><div><div style="font-size:13px;font-weight:600;color:var(--t)">'+w.kg+' kg</div><div style="font-size:11px;color:var(--t3)">'+w.date+'</div></div><div style="display:flex;align-items:center;gap:10px">'+(df!==null?'<span style="font-size:12px;font-weight:700;'+dc+'">'+(parseFloat(df)>0?'+':'')+df+'</span>':'')+'<button class="del" onclick="rw('+ri+')">&times;</button></div></div>';
+});
+h+='</div>';return h;
+}
+
+rr();
+
+// Register service worker for offline support
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
